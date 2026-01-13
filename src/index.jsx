@@ -42,8 +42,9 @@ const theme = createTheme({
 const POLLING_INTERVAL = 12000;
 
 const getLibrary = (provider) => {
-  const library = new ethers.providers.Web3Provider(provider);
-  library.pollingInterval = POLLING_INTERVAL;
+  const library = new ethers.BrowserProvider(provider);
+  // Note: pollingInterval is handled differently in ethers v6
+  // The provider manages polling automatically
   return library;
 };
 

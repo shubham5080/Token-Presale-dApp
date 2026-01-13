@@ -84,8 +84,9 @@ function web3ProviderFrom(endpoint, config) {
 
 export function getDefaultProvider() {
   if (!provider) {
-    provider = new ethers.providers.Web3Provider(
-      web3ProviderFrom(netlist[netid].rpcurl),
+    // For ethers v6, use JsonRpcProvider instead of Web3Provider
+    provider = new ethers.JsonRpcProvider(
+      netlist[netid].rpcurl,
       netlist[netid].chaind
     );
   }
